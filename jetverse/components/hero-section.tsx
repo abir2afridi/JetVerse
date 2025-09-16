@@ -24,7 +24,7 @@ export function HeroSection() {
 
   const isLight = mounted && resolvedTheme === "light"
   const heroImageSrc = isLight
-    ? "/fighter-jet-in-flight.png" // brighter image for light mode
+    ? "/windmills-moewalls-com.mp4" // brighter image for light mode
     : "/fighter-jets-flying-in-formation-against-dramatic-.jpg" // dramatic sky for dark mode
 
   return (
@@ -39,14 +39,29 @@ export function HeroSection() {
         animate={{ scale: 1 }}
         transition={{ duration: 0 }}
       >
-        <motion.img
-          src={heroImageSrc}
-          alt="Fighter jets in formation"
-          className="w-full h-full object-cover object-center"
-          initial={isLight ? { opacity: 1 } : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={isLight ? { duration: 0 } : { duration: 2 }}
-        />
+        {isLight ? (
+          <motion.video
+            className="w-full h-full object-cover object-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            autoPlay
+            loop
+            muted
+            playsInline
+          >
+            <source src="/windmills-moewalls-com.mp4" type="video/mp4" />
+          </motion.video>
+        ) : (
+          <motion.img
+            src={heroImageSrc}
+            alt="Fighter jets in formation"
+            className="w-full h-full object-cover object-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 2 }}
+          />
+        )}
         {!isLight && (
           <motion.div 
             className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background/90"

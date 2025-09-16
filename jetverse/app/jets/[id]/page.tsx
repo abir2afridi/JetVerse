@@ -18,9 +18,9 @@ export default function JetPage({ params }: JetPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent">
       <Navbar />
-      <main>
+      <main className="pt-16 md:pt-20">
         <JetProfile jet={jet} />
       </main>
       <Footer />

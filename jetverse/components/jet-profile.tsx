@@ -132,7 +132,7 @@ export function JetProfile({ jet }: JetProfileProps) {
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Description */}
-            <Card className="lg:col-span-2 border-border bg-card">
+            <Card className="lg:col-span-2 border-violet-500/30 bg-violet-500/10">
               <CardHeader>
                 <CardTitle>Overview</CardTitle>
               </CardHeader>
@@ -142,7 +142,7 @@ export function JetProfile({ jet }: JetProfileProps) {
             </Card>
 
             {/* Quick Stats */}
-            <Card className="border-border bg-card">
+            <Card className="border-sky-500/30 bg-sky-500/10">
               <CardHeader>
                 <CardTitle className="text-lg">Quick Stats</CardTitle>
               </CardHeader>
@@ -183,7 +183,7 @@ export function JetProfile({ jet }: JetProfileProps) {
 
           {/* Detailed Specifications */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="border-border bg-card">
+            <Card className="border-indigo-500/30 bg-indigo-500/10">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Gauge className="h-5 w-5" />
@@ -220,7 +220,7 @@ export function JetProfile({ jet }: JetProfileProps) {
               </CardContent>
             </Card>
 
-            <Card className="border-border bg-card">
+            <Card className="border-emerald-500/30 bg-emerald-500/10">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Radar className="h-5 w-5" />
@@ -260,7 +260,7 @@ export function JetProfile({ jet }: JetProfileProps) {
         {/* Performance Tab */}
         <TabsContent value="performance" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card className="border-border bg-card">
+            <Card className="border-cyan-500/30 bg-cyan-500/10">
               <CardHeader>
                 <CardTitle>Performance Metrics</CardTitle>
               </CardHeader>
@@ -269,7 +269,7 @@ export function JetProfile({ jet }: JetProfileProps) {
               </CardContent>
             </Card>
 
-            <Card className="border-border bg-card">
+            <Card className="border-amber-500/30 bg-amber-500/10">
               <CardHeader>
                 <CardTitle>Capability Ratings</CardTitle>
               </CardHeader>
@@ -311,7 +311,7 @@ export function JetProfile({ jet }: JetProfileProps) {
 
         {/* Weapons Tab */}
         <TabsContent value="weapons" className="space-y-6">
-          <Card className="border-border bg-card">
+          <Card className="border-rose-500/30 bg-rose-500/10">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Target className="h-5 w-5" />
@@ -351,7 +351,7 @@ export function JetProfile({ jet }: JetProfileProps) {
 
         {/* History Tab */}
         <TabsContent value="history" className="space-y-6">
-          <Card className="border-border bg-card">
+          <Card className="border-slate-500/30 bg-slate-500/10">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Calendar className="h-5 w-5" />
@@ -367,7 +367,7 @@ export function JetProfile({ jet }: JetProfileProps) {
         {/* Analysis Tab */}
         <TabsContent value="analysis" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card className="border-border bg-card">
+            <Card className="border-amber-500/30 bg-amber-500/10">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-amber-500">
                   <AlertTriangle className="h-5 w-5" />
@@ -386,7 +386,7 @@ export function JetProfile({ jet }: JetProfileProps) {
               </CardContent>
             </Card>
 
-            <Card className="border-border bg-card">
+            <Card className="border-green-500/30 bg-green-500/10">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-green-500">
                   <Star className="h-5 w-5" />

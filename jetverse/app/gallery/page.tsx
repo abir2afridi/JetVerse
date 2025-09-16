@@ -4,9 +4,9 @@ import { GalleryPage } from "@/components/gallery-page"
 
 export default function Gallery() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent">
       <Navbar />
-      <main>
+      <main className="pt-16 md:pt-20">
         <GalleryPage />
       </main>
       <Footer />

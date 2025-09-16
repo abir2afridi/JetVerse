@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Plane, Home, Search } from "lucide-react"
+import { ScrollReveal } from "@/components/scroll-reveal"
 
 export default function NotFound() {
   const [crashed, setCrashed] = useState(false)
@@ -14,8 +15,9 @@ export default function NotFound() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <div className="text-center max-w-md mx-auto">
+    <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
+      <ScrollReveal once={false}>
+        <div className="text-center max-w-md mx-auto">
         <div className="relative mb-8">
           <Plane
             className={`w-24 h-24 mx-auto text-primary transition-all duration-1000 ${
@@ -49,7 +51,8 @@ export default function NotFound() {
             </Link>
           </Button>
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
     </div>
   )
 }

@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Suspense } from "react"
 import "./globals.css"
+import "../styles/matrix-background.css"
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -35,6 +36,29 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`min-h-screen overflow-x-hidden font-sans ${orbitron.variable} ${inter.variable} antialiased`}>
+        {/* Global matrix/corporate animated background (site-wide) */}
+        <div className="corporate-background" aria-hidden>
+          <div className="executive-overlay" />
+          <div className="corporate-grid" />
+          <div className="geometric-elements">
+            <div className="geo-element geo-circle-1" />
+            <div className="geo-element geo-square-1" />
+            <div className="geo-element geo-triangle-1" />
+            <div className="geo-element geo-hexagon-1" />
+          </div>
+          <div className="data-streams">
+            <div className="data-stream stream-1" />
+            <div className="data-stream stream-2" />
+            <div className="data-stream stream-3" />
+            <div className="data-stream stream-4" />
+          </div>
+          <div className="dots-matrix" />
+          <div className="wave-patterns">
+            <div className="wave-pattern wave-1" />
+            <div className="wave-pattern wave-2" />
+            <div className="wave-pattern wave-3" />
+          </div>
+        </div>
         <Suspense fallback={null}>
           <ThemeProvider
             attribute="class"
@@ -43,7 +67,9 @@ export default function RootLayout({
             disableTransitionOnChange
             themes={["light", "dark"]}
           >
-            {children}
+            <div className="relative z-10">
+              {children}
+            </div>
           </ThemeProvider>
         </Suspense>
         <Analytics />

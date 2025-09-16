@@ -6,20 +6,31 @@ import { FeaturedJets } from "@/components/featured-jets"
 import { InteractiveTimeline } from "@/components/interactive-timeline"
 import { QuickLinks } from "@/components/quick-links"
 import { Footer } from "@/components/footer"
+import { ScrollReveal } from "@/components/scroll-reveal"
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent">
       <Preloader />
       <Navbar />
       <main>
         <HeroSection />
-        <PerformanceStats />
-        <FeaturedJets />
-        <InteractiveTimeline />
-        <QuickLinks />
+        <ScrollReveal delay={0.1} once={false}>
+          <PerformanceStats />
+        </ScrollReveal>
+        <ScrollReveal delay={0.15} once={false}>
+          <FeaturedJets />
+        </ScrollReveal>
+        <ScrollReveal delay={0.2} once={false}>
+          <InteractiveTimeline />
+        </ScrollReveal>
+        <ScrollReveal delay={0.25} once={false}>
+          <QuickLinks />
+        </ScrollReveal>
       </main>
-      <Footer />
+      <ScrollReveal delay={0.15} once={false}>
+        <Footer />
+      </ScrollReveal>
     </div>
   )
 }

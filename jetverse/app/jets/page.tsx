@@ -4,9 +4,9 @@ import { JetsCatalog } from "@/components/jets-catalog"
 
 export default function JetsPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent">
       <Navbar />
-      <main>
+      <main className="pt-16 md:pt-20">
         <JetsCatalog />
       </main>
       <Footer />

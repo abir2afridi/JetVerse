@@ -1,15 +1,20 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { JetComparison } from "@/components/jet-comparison"
+import { ScrollReveal } from "@/components/scroll-reveal"
 
 export default function ComparePage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent">
       <Navbar />
-      <main>
-        <JetComparison />
+      <main className="pt-16 md:pt-20">
+        <ScrollReveal once={false}>
+          <JetComparison />
+        </ScrollReveal>
       </main>
-      <Footer />
+      <ScrollReveal delay={0.1} once={false}>
+        <Footer />
+      </ScrollReveal>
     </div>
   )
 }

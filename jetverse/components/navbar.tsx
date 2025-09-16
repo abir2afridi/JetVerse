@@ -38,14 +38,19 @@ export function Navbar() {
     setTheme(theme === 'dark' ? 'light' : 'dark')
   }
 
+  const isLight = mounted && theme === 'light'
+  const isDark = mounted && theme === 'dark'
+
   if (!mounted) return null
 
   return (
     <motion.nav 
-      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
-        scrolled 
-          ? 'border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 shadow-lg' 
-          : 'border-transparent bg-background/60'
+      className={`${(!scrolled) ? 'absolute top-0 left-0 right-0' : 'sticky top-0'} z-50 w-full transition-all duration-300 ${
+        scrolled
+          ? (isLight || isDark)
+            ? 'border-transparent bg-transparent shadow-none'
+            : 'border-b border-transparent bg-background/60'
+          : 'border-transparent bg-transparent shadow-none'
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -114,7 +119,7 @@ export function Navbar() {
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Search jets..."
-                className="pl-10 w-64 bg-card border-border group-hover:border-primary/50 transition-colors"
+                className={`pl-10 w-64 bg-transparent border-border group-hover:border-primary/50 transition-colors`}
               />
             </div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -192,7 +197,7 @@ export function Navbar() {
               <div className="pt-2 flex items-center gap-2">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder="Search jets..." className="pl-10 bg-card border-border" />
+                  <Input placeholder="Search jets..." className={`pl-10 bg-transparent border-border`} />
                 </div>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button variant="ghost" size="sm" onClick={toggleTheme}>
